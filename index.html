@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daniel’s Responsive Media Page</title>
+  <style>
+    :root{
+      --bg:#0f1226;
+      --card:#1a1f3b;
+      --accent:#8af;
+      --text:#eef2ff;
+      --muted:#b8c2ff;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
+    a{color:var(--accent)}
+    header{padding:clamp(16px,2vw,28px); text-align:center; border-bottom:1px solid #243; background:linear-gradient(180deg,#111633,transparent)}
+    header h1{margin:0;font-size:clamp(1.25rem,2.2vw,2rem);letter-spacing:0.4px}
+    header p{margin:6px 0 0;color:var(--muted);font-size:clamp(0.9rem,1.6vw,1.05rem)}
+
+    .wrap{max-width:1100px;margin-inline:auto;padding:clamp(16px,3vw,28px);}
+    .grid{
+      display:flex; gap:20px; align-items:stretch; flex-wrap:wrap;
+    }
+    .col{
+      flex:1 1 320px; min-width:280px;
+      background:var(--card); border:1px solid #243; border-radius:18px;
+      padding:18px; box-shadow:0 8px 24px rgba(0,0,0,.25);
+    }
+    .col h2{margin:0 0 10px;font-size:clamp(1.05rem,2vw,1.3rem)}
+    .media{
+      display:grid; gap:14px;
+    }
+    figure{margin:0; display:grid; gap:8px}
+    figcaption{font-size:0.95rem;color:var(--muted)}
+
+    /* Responsive video iframes */
+    .video{
+      width:100%; aspect-ratio:16/9; border:0; border-radius:14px; overflow:hidden;
+    }
+    .video iframe{
+      width:100%; height:100%; border:0; display:block;
+    }
+
+    /* Audio styling */
+    audio{
+      width:100%; display:block; outline:none; border-radius:10px; background:#0002;
+    }
+    .badge{
+      display:inline-block; padding:4px 10px; border-radius:999px; background:#2b335e; color:var(--muted);
+      font-size:0.85rem; border:1px solid #3b4586;
+    }
+
+    footer{
+      text-align:center; color:var(--muted);
+      padding:28px 12px 40px; border-top:1px solid #243; margin-top:24px;
+    }
+
+    /* Extra responsiveness */
+    @media (min-width: 900px){
+      .col--narrow{flex:1 1 320px; max-width:420px}
+      .col--wide{flex:2 1 520px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Responsive Media Showcase</h1>
+    <p class="badge">2 YouTube videos + 2 local audio tracks · fully responsive</p>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <article class="col col--wide" aria-labelledby="videos-heading">
+        <h2 id="videos-heading">Videos</h2>
+        <div class="media">
+          <figure>
+            <div class="video" role="group" aria-label="YouTube video 1">
+              <iframe
+                src="https://www.youtube.com/embed/VcRc2DHHhoM?si=ExBZF3Aub9pCXUiZ"
+                title="YouTube video 1"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <figcaption>Online video #1</figcaption>
+          </figure>
+
+          <figure>
+            <div class="video" role="group" aria-label="YouTube video 2">
+              <iframe
+                src="https://www.youtube.com/embed/bnFa4Mq5PAM?si=Tv4dSj4dD0JX9BtP"
+                title="YouTube video 2"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <figcaption>Online video #2</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <aside class="col col--narrow" aria-labelledby="audio-heading">
+        <h2 id="audio-heading">Audio</h2>
+        <div class="media">
+          <figure>
+            <audio controls preload="metadata">
+  <source src="xo-tour.mp3" type="audio/mpeg" />
+  Your browser does not support the <code>audio</code> element.
+</audio>
+
+<audio controls preload="metadata">
+  <source src="money-longer.mp3" type="audio/mpeg" />
+  Your browser does not support the <code>audio</code> element.
+</audio>
+            <figcaption>Audio track #2 — Money Longer</figcaption>
+          </figure>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    Built by Daniel · Try resizing the window — layout adapts for mobile, tablet, and desktop.
+  </footer>
+</body>
+</html>
